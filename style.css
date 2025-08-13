@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+body {
+    background: linear-gradient(135deg, #84e2f0, #c6f7ff);
+    text-align: center;
+}
+.heading{
+    margin-top: 20px ;
+}
+.container{
+   display: flex;
+    justify-content: center;   /* horizontal */
+    align-items: center;       /* vertical */
+
+}
+
+.game{
+    height: 60vmin;
+    width: 60vmin;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px ;
+    margin-top: 20px ;
+    margin-bottom: 20px ;
+
+}
+.box{
+    height: 18vmin;
+    width: 18vmin;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 1rem rgba(0,0,0,0.1);
+    font-size: 8vmin;
+    color: brown;
+    background-color:#ffffffa3
+}
+.box.X {
+    color: #e63946; /* red */
+}
+.box.O {
+    color: #1d3557; /* blue */
+}
+.box:enabled:hover {
+    background-color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transform: scale(1.05);
+    transition: transform 0.2s, background-color 0.2s;
+}
+#resetbtn,#newbtn{
+    padding: 1rem;
+    font-size: 1.25rem;
+    background-color: #191913;
+    color: white;;
+    border-radius: 2rem;
+   border: none;
+
+}
+
+#msg{
+    color: rgb(240, 26, 26);
+    font-size: 30px ;
+    margin: 10px ;
+    font-weight: bold;
+
+}
+.hide{
+    display: none;
+}
+
+.winning-cell {
+    background-color: lightgreen;  /* Highlight color */
+    transition: background-color 0.3s ease-in-out;
+}
+
+
+@media (max-width: 500px) {
+    .game {
+        height: 80vmin;
+        width: 80vmin;
+    }
+    .box {
+        height: 24vmin;
+        width: 24vmin;
+        font-size: 10vmin;
+    }
+}
+
+.winning-cell {
+    background-color: lightgreen;
+    animation: flash 0.5s alternate infinite;
+}
+
+@keyframes flash {
+    from { background-color: lightgreen; }
+    to { background-color: rgb(228, 240, 94); }
+}
